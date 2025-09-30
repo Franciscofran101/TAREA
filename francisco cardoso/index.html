@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+ <div class="login-container">
+  <h2>¡Hola! 👋</h2>
+  <p>Bienvenido, por favor inicia sesión.</p>
+  <form>
+  <label for="nombre">Nombre y Apellido</label>
+  <input type="text" id="nombre" name="nombre" required>
+  <label for="usuario">Usuario</label>
+  <input type="text" id="usuario" name="usuario" required>
+    <label for="password">Contraseña</label>
+    <input type="password" id="password" name="password" required>
+    <label for="grado">Grado</label>
+    <select id="grado" name="grado" required>
+      <option value="">Selecciona tu grado</option>
+      <option value="2-1">2-1</option>
+      <option value="2-2">2-2</option>
+      <option value="2-3">2-3</option>
+      <option value="2-4">2-4</option>
+    </select>
+    <button type="submit">Ingresar</button>
+  </form>
+</div>
+<script>
+  const form = document.querySelector('form');
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const nombre = document.getElementById('nombre').value;
+    document.body.innerHTML = `
+      <div class="login-container">
+        <h2>¡Bienvenido, ${nombre}! 👋</h2>
+        <p>Has iniciado sesión correctamente.</p>
+      </div>
+    `;
+  });
+</script>
+</body>
+</html>
